@@ -3,7 +3,7 @@
 本仓库为 **SummerSec 个人 Agent Skills 集合**，与具体业务代码仓库分离，仅存放可复用的 `SKILL.md` 及附属资源。仓库以多插件 monorepo 结构管理，Skill 来源包括：
 
 - 本仓库原创 skill。
-- submodule 同步：`claude-plugins-official`、`context7`、`taste-skill-upstream`、`semantic-linter-upstream`。
+- submodule 同步：`claude-plugins-official`、`context7`、`semantic-linter-upstream`。
 
 ## 默认 Git 规则
 
@@ -81,7 +81,6 @@ SumSec-Skills/
 │   ├── README.md
 │   └── skills/
 │       ├── git-commit-pr/SKILL.md
-│       ├── agent-chat-history/SKILL.md
 │       └── frontend-design/SKILL.md
 ├── agents-dev/              # Agent 开发生态插件
 │   ├── .claude-plugin/plugin.json
@@ -89,17 +88,13 @@ SumSec-Skills/
 │   ├── README.md
 │   └── skills/
 │       ├── skill-creator/  (claude-plugins-official)
-│       ├── writing-rules/  (hookify)
-│       ├── agent-sdk-dev/  (claude-plugins-official)
 │       ├── claude-agents-symlink/SKILL.md
 │       ├── skill-optimizer/  (本仓库)
 │       ├── multi-platform-plugin-guide/SKILL.md
 │       └── workflow-skill-creator/SKILL.md
-├── plugin-dev/              # 镜像：插件开发七件套
 ├── claude-md-management/    # 镜像：CLAUDE.md 维护
 ├── hookify/                 # Hook 创建工具
 ├── cloudflare-email/        # Cloudflare 临时邮箱插件
-├── taste-skill/             # Taste Skill 跨平台插件封装
 ├── semantic-linter/         # Semantic-Linter 跨平台插件封装
 ├── openclaw.plugin.json     # OpenClaw 插件清单
 ├── openclaw/                # OpenClaw 插件入口 & skills
@@ -115,7 +110,6 @@ SumSec-Skills/
 ├── .agents/skills/          # Codex repo-scoped skills
 ├── skills/                  # 通用 skill 聚合入口
 ├── .cursor/rules/
-├── taste-skill-upstream/    # submodule: Leonxlnx/taste-skill
 ├── semantic-linter-upstream/ # submodule: SummerSec/semantic-linter
 ├── AGENTS.md -> CLAUDE.md
 ├── CLAUDE.md
@@ -129,13 +123,11 @@ SumSec-Skills/
 | 插件 | 目录 | 用途 |
 |------|------|------|
 | writing-zh | `writing-zh/` | 中文写作辅助：去 AI 味润色、按听众讲解、ASD-STE100 汇报规范、SumSec 博客正文配图 |
-| dev-tools | `dev-tools/` | 开发工具：Git 操作、对话历史、文档检索、前端界面实现 |
-| agents-dev | `agents-dev/` | Agent 开发生态：skill-creator、plugin-dev、hookify、agent-sdk-dev、claude-agents-symlink、skill-optimizer、流程编排、版本对齐 |
-| plugin-dev | `plugin-dev/` | 插件开发七件套（agent/command/hook/skill/MCP/structure/settings） |
+| dev-tools | `dev-tools/` | 开发工具：Git 操作、文档检索、前端界面实现 |
+| agents-dev | `agents-dev/` | Agent 开发生态：skill-creator、claude-agents-symlink、skill-optimizer、流程编排、版本对齐 |
 | claude-md-management | `claude-md-management/` | CLAUDE.md 维护 |
 | hookify | `hookify/` | Hook 创建工具 |
 | cloudflare-email | `cloudflare-email/` | 通过 Address JWT 读取、获取和发送 Cloudflare 临时邮箱邮件 |
-| taste-skill | `taste-skill/` | 前端设计品味、重设计、image-to-code、品牌系统与视觉方向 Skill 集合 |
 | semantic-linter | `semantic-linter/` | 指令语义边界检测：宽边界用词 lint、hooks、CLI、词典与规则安装 |
 
 ## 同步机制
@@ -237,5 +229,4 @@ python .claude/skills/sync-skills/scripts/sync-skills.py
 |-----------|------|
 | `claude-plugins-official/` | `git@github.com:anthropics/claude-plugins-official.git` |
 | `context7/` | `https://github.com/upstash/context7.git` |
-| `taste-skill-upstream/` | `https://github.com/Leonxlnx/taste-skill.git` |
 | `semantic-linter-upstream/` | `https://github.com/SummerSec/semantic-linter.git` |

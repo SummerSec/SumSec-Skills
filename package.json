@@ -22,11 +22,9 @@
       "./writing-zh/skills",
       "./dev-tools/skills",
       "./agents-dev/skills",
-      "./plugin-dev/skills",
       "./claude-md-management/skills",
       "./hookify/skills",
       "./cloudflare-email/skills",
-      "./taste-skill/skills",
       "./semantic-linter/skills"
     ],
     "image": "https://raw.githubusercontent.com/SummerSec/SumSec-Skills/master/assets/sumsec-skills-illustrations/02-project-introduction.png"

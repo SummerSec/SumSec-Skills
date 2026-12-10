@@ -3,7 +3,6 @@
 Developer tooling plugin. Includes:
 
 - **git-commit-pr** - safe commit, push, and PR/MR workflows
-- **agent-chat-history** - search local agent history by date
 - **context7-cli** - Context7 CLI docs lookup
 - **context7-mcp** - Context7 MCP integration guidance
 - **find-docs** - current library and API documentation lookup

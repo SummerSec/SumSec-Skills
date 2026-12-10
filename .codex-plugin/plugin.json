@@ -1,7 +1,7 @@
 {
   "name": "sumsec",
   "version": "1.0.49",
-  "description": "SummerSec personal Agent Skills collection for Codex, including cloudflare-email, taste-skill, and semantic-linter.",
+  "description": "SummerSec personal Agent Skills collection for Codex, including cloudflare-email and semantic-linter.",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"
@@ -21,7 +21,6 @@
     "cloudflare",
     "email",
     "temp-mail",
-    "taste-skill",
     "frontend-design",
     "semantic-linter",
     "semantic-trap"
@@ -30,7 +29,7 @@
   "interface": {
     "displayName": "SumSec Skills",
     "shortDescription": "Personal Agent Skills for writing, development, email, frontend design, and instruction linting.",
-    "longDescription": "A personal Agent Skills collection for Codex, including Chinese writing workflows, developer utilities, documentation lookup, git workflows, agent/plugin development practices, Cloudflare temp mail operations, frontend design taste skills, and semantic-linter for wide-boundary instruction wording.",
+    "longDescription": "A personal Agent Skills collection for Codex, including Chinese writing workflows, developer utilities, documentation lookup, git workflows, agent/plugin development practices, Cloudflare temp mail operations, and semantic-linter for wide-boundary instruction wording.",
     "developerName": "SummerSec",
     "category": "Productivity",
     "capabilities": [
@@ -41,8 +40,7 @@
       "Use the relevant SumSec skill for this task.",
       "Help me polish a Chinese technical article.",
       "Review this repo's agent plugin metadata.",
-      "Read messages from my Cloudflare temp mail inbox.",
-      "Use Taste Skill to design a distinctive frontend."
+      "Read messages from my Cloudflare temp mail inbox."
     ]
   }
 }

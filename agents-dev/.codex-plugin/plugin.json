@@ -1,7 +1,7 @@
 {
   "name": "agents-dev",
   "version": "1.0.49",
-  "description": "Agent 开发生态技能：技能创建、CLAUDE 到 AGENTS 软链接统一、skill 审计优化、流程型 skill 设计、Hook 编写与多平台插件元数据维护。",
+  "description": "Agent 开发生态技能：技能创建、CLAUDE 到 AGENTS 软链接统一、skill 审计优化、流程型 skill 设计与多平台插件元数据维护。",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"
@@ -15,14 +15,13 @@
     "codex",
     "agents-dev",
     "skills",
-    "plugins",
-    "hooks"
+    "plugins"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "agents-dev",
     "shortDescription": "Agent 工作流、软链接修复与插件开发。",
-    "longDescription": "覆盖 Agent 开发生态常见任务：创建和优化 skill、跨平台统一仓库根目录 CLAUDE.md 到 AGENTS.md 的软链接、设计流程编排型 skill、编写 Hookify 规则，以及维护多平台插件元数据和发布清单。",
+    "longDescription": "覆盖 Agent 开发生态常见任务：创建和优化 skill、跨平台统一仓库根目录 CLAUDE.md 到 AGENTS.md 的软链接、设计流程编排型 skill，以及维护多平台插件元数据和发布清单。",
     "developerName": "SummerSec",
     "category": "Developer Tools",
     "capabilities": [

@@ -4,9 +4,6 @@
 [submodule "context7"]
 	path = context7
 	url = https://github.com/upstash/context7.git
-[submodule "taste-skill-upstream"]
-	path = taste-skill-upstream
-	url = https://github.com/Leonxlnx/taste-skill.git
 [submodule "semantic-linter-upstream"]
 	path = semantic-linter-upstream
 	url = https://github.com/SummerSec/semantic-linter.git

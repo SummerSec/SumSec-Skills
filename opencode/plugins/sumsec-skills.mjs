@@ -5,7 +5,7 @@ import fs from "node:fs";
  * @type {import("@opencode-ai/plugin").Plugin}
  */
 export default async function sumsecSkillsPlugin() {
-  const SKILL_DIRS = ["writing-zh", "dev-tools", "agents-dev", "cloudflare-email", "taste-skill", "semantic-linter"];
+  const SKILL_DIRS = ["writing-zh", "dev-tools", "agents-dev", "cloudflare-email", "semantic-linter"];
   const root = path.resolve(import.meta.dirname, "../..");
 
   function discoverSkills() {

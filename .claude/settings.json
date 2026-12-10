@@ -1,7 +1,5 @@
 {
-  "enabledPlugins": {
-    "plugin-dev@sumsec-skills": true
-  },
+  "enabledPlugins": {},
   "hooks": {
     "SessionStart": [
       {

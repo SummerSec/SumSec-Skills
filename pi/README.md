@@ -10,7 +10,7 @@
 
 已提交 [`.pi/settings.json`](../.pi/settings.json)，`packages` 为 `[".."]`：相对该 settings 文件解析后指向仓库根，因此会读取根 `package.json` 的 `pi` manifest。
 
-项目被 Pi 信任后，在仓库根启动 `pi` 即可加载九个插件 Skill 根。单次运行可用 `pi --approve` 信任项目文件。不要再执行 `pi install -l .`：相对路径相对 `.pi/settings.json` 解析，`.` 会指向 `.pi/` 而不是仓库根。
+项目被 Pi 信任后，在仓库根启动 `pi` 即可加载七个插件 Skill 根。单次运行可用 `pi --approve` 信任项目文件。不要再执行 `pi install -l .`：相对路径相对 `.pi/settings.json` 解析，`.` 会指向 `.pi/` 而不是仓库根。
 
 ## 安装到其他项目
 
@@ -44,6 +44,6 @@ Git 安装会 clone 仓库并执行 `npm install`。本仓 `postinstall` 在 Pi 
 npm run validate:pi
 ```
 
-核对 `package.json` 的 `pi.skills`、`.pi/settings.json` 的本地 package 指针，以及九个插件根下至少各有一个一层 `SKILL.md`。
+核对 `package.json` 的 `pi.skills`、`.pi/settings.json` 的本地 package 指针，以及七个插件根下至少各有一个一层 `SKILL.md`。
 
 新增或删除插件 Skill 根时，同步更新 `scripts/plugin-skill-roots.mjs`、根 `package.json` 的 `pi.skills`、`scripts/validate-pi.mjs`、本文和 DSH mount 清单。

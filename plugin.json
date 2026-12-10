@@ -1,7 +1,7 @@
 {
   "name": "sumsec",
   "version": "1.0.49",
-  "description": "SummerSec personal Agent Skills collection, Pi package, and DeepSeek Harness profile bundle. Plugins: writing-zh, dev-tools, agents-dev, cloudflare-email, taste-skill, semantic-linter.",
+  "description": "SummerSec personal Agent Skills collection, Pi package, and DeepSeek Harness profile bundle. Plugins: writing-zh, dev-tools, agents-dev, cloudflare-email, semantic-linter.",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"
@@ -17,7 +17,6 @@
     "agents-dev",
     "claude-md-management",
     "hookify",
-    "plugin-dev",
     "sumsec",
     "claude-code",
     "codex",
@@ -31,7 +30,6 @@
     "cloudflare",
     "email",
     "temp-mail",
-    "taste-skill",
     "frontend-design",
     "semantic-linter",
     "semantic-trap"

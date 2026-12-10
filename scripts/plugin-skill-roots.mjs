@@ -3,11 +3,9 @@ export const PLUGIN_SKILL_ROOTS = [
   "writing-zh/skills",
   "dev-tools/skills",
   "agents-dev/skills",
-  "plugin-dev/skills",
   "claude-md-management/skills",
   "hookify/skills",
   "cloudflare-email/skills",
-  "taste-skill/skills",
   "semantic-linter/skills",
 ];
 
