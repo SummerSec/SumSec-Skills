@@ -1,13 +1,6 @@
 ---
 name: ste-zh
-description: >
-  Make the agent report results to the user by the ASD-STE100 (Simplified
-  Technical English) principles, in Chinese: key information first, one word one
-  meaning, one fact per sentence, fixed status words, honest verification
-  state, short sentences. Once active, applies to every reply in the session
-  until the user says "停止 ste" or "stop ste". 让 Agent 按 ASD-STE100
-  原则用中文向用户汇报结果. Trigger: "/ste", "/ste-zh", "用 STE 规范输出",
-  "按 ASD-STE100 汇报", "简化技术中文", "report in STE style".
+description: "按 ASD-STE100 原则用中文向用户汇报结果（关键信息先行、一词一义、一句一事、固定状态词、如实验证、短句）。触发词：/ste、/ste-zh、用 STE 规范输出、按 ASD-STE100 汇报、简化技术中文、report in STE style。生效后持续至用户说「停止 ste」或「stop ste」。"
 ---
 
 # ste-zh：简化技术中文
@@ -16,12 +9,12 @@ description: >
 
 用户读 Agent 的输出时，常常同时在做别的事。用户可能不记得上下文，也可能用机器翻译。因此，输出必须只有一种读法，关键信息必须一眼可见。
 
-本 skill 不是 ASD-STE100 标准本身，也不复述标准原文。ASD-STE100 只规定英文。本 skill 把它的原则改写为中文规则。全部关键词的固定译法见 [references/terminology.md](references/terminology.md)。
+本 skill 不是 ASD-STE100 标准本身，也不复述标准原文。ASD-STE100 只规定英文。本 skill 把它的原则改写为中文规则。全部关键词的固定译法见 [references/terminology.md](references/terminology.md)（工具路径：`${CLAUDE_SKILL_DIR}/references/terminology.md`）。
 
 ## 生效与持续
 
 - 用户触发本 skill 后，本会话中 Agent 给用户的每一条回复都必须遵守本 skill。
-- 生效时，必须读 [references/terminology.md](references/terminology.md) 的第 2–5 节。
+- 生效时，必须读 [references/terminology.md](references/terminology.md)（`${CLAUDE_SKILL_DIR}/references/terminology.md`）的第 2–5 节。
 - 用户说「停止 ste」或「stop ste」后，恢复默认写法。
 - 生效后的第一条回复，用一句话说明：后续输出按 ASD-STE100 原则写。说明可以与首句合并。只回复激活说明时，视为 R18 的一次性例外。用户明确指定格式时，遵守格式；格式不容纳说明时，省略说明。例如，不得在 JSON 外添加说明。不得列出全部规则，除非用户要求。
 - 更高优先级指令和用户明确指定的输出格式优先。同级风格规则冲突且用户未明确指定风格时，按本 skill 写。
@@ -191,7 +184,7 @@ description: >
 - 原标题保留原文语言，便于检索。
 - 需求摘要只说明来源中的需求，不强加工作状态或验证状态。汇总实际成果时，按 R19、R20 写明状态与验证。
 
-示例见 [examples/](examples/)。
+示例见 [examples/](examples/)（工具路径：`${CLAUDE_SKILL_DIR}/examples/`）。
 
 ## 自检清单
 
