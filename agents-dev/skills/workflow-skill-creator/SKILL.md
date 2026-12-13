@@ -1,7 +1,6 @@
 ---
 name: workflow-skill-creator
-description: 当用户要求创建流程编排类 Skill、管线 Skill、工作流 Skill、多步骤分析 Skill，或提及流程编排、pipeline skill、workflow skill、步骤框架、进度文件、任务编排、审计流程、分析管线、复杂任务 skill时，应使用此技能。提取自 biz-vul-security 的六大架构模式（进度文件驱动、步骤框架分离、三阶段执行、脚本自动化、资源分层、路径一致性），提供从需求梳理到交付自检的完整方法论。
-disable-model-invocation: false
+description: "用于创建多步骤流程编排类 Skill（管线 Skill、工作流 Skill、审计流程、分析管线、步骤框架、进度文件驱动、pipeline skill、workflow skill）。单步操作或纯知识检索请改用 skill-creator。"
 ---
 
 # Workflow Skill Creator
@@ -51,14 +50,14 @@ disable-model-invocation: false
 
 ### Step B: 目录结构设计
 
-使用脚手架脚本一键生成标准目录：
+使用脚手架脚本一键生成标准目录（工具调用以 `${CLAUDE_SKILL_DIR}` 定位脚本，目标输出目录按安装位置指定，如 `<target-skill-dir>`）：
 
 ```bash
-python3 ~/.claude/skills/workflow-skill-creator/scripts/scaffold_workflow_skill.py \
+python3 "${CLAUDE_SKILL_DIR}/scripts/scaffold_workflow_skill.py" \
   --name {skill-name} \
   --steps {n} \
   --step-names "步骤1,步骤2,..." \
-  --output ~/.claude/skills/{skill-name}/
+  --output <target-skill-dir>/{skill-name}/
 ```
 
 脚本生成：SKILL.md 骨架、步骤框架文件、路径生成脚本、进度文件规范、模板文件。生成后逐文件填写具体内容。
@@ -83,16 +82,18 @@ python3 ~/.claude/skills/workflow-skill-creator/scripts/scaffold_workflow_skill.
 
 ## 参考资源
 
+工具调用读取本 skill 资源时，统一使用 `${CLAUDE_SKILL_DIR}/...` 路径定位。
+
 ### 方法论文档
-- **[架构模式详细说明](references/architecture_patterns.md)** — 六大模式的原理、实现方式和反模式。创建前通读，设计时对照参考。
-- **[创建流程详细指南](references/creation_workflow.md)** — 五步流程的完整操作细节。执行 Step A-E 时按需读取对应章节。
-- **[进度文件规范模板](references/progress_file_spec.md)** — 可复用的进度文件规范。Step B 后定制为目标 skill 的规范。
-- **[质量检查清单](references/quality_checklist.md)** — 交付前逐项自检。Step E 完成后使用。
+- **[架构模式详细说明](references/architecture_patterns.md)**（`${CLAUDE_SKILL_DIR}/references/architecture_patterns.md`）— 六大模式的原理、实现方式和反模式。创建前通读，设计时对照参考。
+- **[创建流程详细指南](references/creation_workflow.md)**（`${CLAUDE_SKILL_DIR}/references/creation_workflow.md`）— 六步流程（Step A–F）的完整操作细节。执行时按需读取对应章节。
+- **[进度文件规范模板](references/progress_file_spec.md)**（`${CLAUDE_SKILL_DIR}/references/progress_file_spec.md`）— 可复用的进度文件规范。Step B 后定制为目标 skill 的规范。
+- **[质量检查清单](references/quality_checklist.md)**（`${CLAUDE_SKILL_DIR}/references/quality_checklist.md`）— 交付前逐项自检。Step E 完成后、Step F 迭代前使用。
 
 ### 模板
-- **[Skill 模板](assets/skill_template.md)** — SKILL.md 文件骨架，Step C 时参考
-- **[Step 框架模板](assets/step_framework_template.md)** — 单步骤框架文件模板，Step D 时参考
-- **[进度文件模板](assets/progress_template.md)** — 进度文件结构模板，Step E 时参考
+- **[Skill 模板](assets/skill_template.md)**（`${CLAUDE_SKILL_DIR}/assets/skill_template.md`）— SKILL.md 文件骨架，Step C 时参考
+- **[Step 框架模板](assets/step_framework_template.md)**（`${CLAUDE_SKILL_DIR}/assets/step_framework_template.md`）— 单步骤框架文件模板，Step D 时参考
+- **[进度文件模板](assets/progress_template.md)**（`${CLAUDE_SKILL_DIR}/assets/progress_template.md`）— 进度文件结构模板，Step E 时参考
 
 ### 脚本
-- **`scripts/scaffold_workflow_skill.py`** — Step B 使用。`--name` `--steps` `--step-names` `--output` 四个参数，生成完整目录结构。`--help` 查看用法。
+- **`${CLAUDE_SKILL_DIR}/scripts/scaffold_workflow_skill.py`** — Step B 使用。`--name` `--steps` `--step-names` `--output` 四个参数，生成完整目录结构。`--help` 查看用法。

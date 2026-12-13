@@ -1,6 +1,6 @@
 ---
 name: claude-agents-symlink
-description: 将项目根目录的 Claude 记忆文件统一为指向根目录 AGENTS 文件的软链接。用于用户要求把 `CLAUDE.md` 或 `claude.md` 指向 `AGENTS.md` 或 `agents.md`、希望批量统一多个项目的根目录记忆文件，或需要兼容 Windows、macOS、Linux 的跨平台软链接处理流程时。
+description: "用于将项目根目录 CLAUDE.md/claude.md 统一为指向 AGENTS.md/agents.md 的跨平台软链接（兼容 Windows/macOS/Linux），支持单仓与多项目批量处理。"
 ---
 
 # CLAUDE 指向 AGENTS 软链接统一
@@ -22,30 +22,30 @@ description: 将项目根目录的 Claude 记忆文件统一为指向根目录 A
 4. 保护已有内容。
    如果现有 Claude 文件不是软链接且包含独立内容，不要静默覆盖。替换前必须征得用户确认。
 5. 优先使用随附脚本。
-   使用 `scripts/ensure_claude_symlink.py`，这样同一套流程可以同时覆盖 Windows、macOS、Linux。
+   使用 `${CLAUDE_SKILL_DIR}/scripts/ensure_claude_symlink.py`，这样同一套流程可以同时覆盖 Windows、macOS、Linux。
 6. 变更后再次校验。
    确认软链接已创建、指向的是 AGENTS 文件、使用相对目标路径，并把备份路径回报给用户。
 
 ## 推荐命令
 
-优先在项目根目录执行随附脚本。
+优先在目标项目根目录执行随附脚本（工具调用以 `${CLAUDE_SKILL_DIR}` 定位脚本；若当前环境未注入该变量，替换为本 skill 实际目录）。
 
 macOS / Linux:
 
 ```bash
-python3 scripts/ensure_claude_symlink.py --root "$(git rev-parse --show-toplevel)"
+python3 "${CLAUDE_SKILL_DIR}/scripts/ensure_claude_symlink.py" --root "$(git rev-parse --show-toplevel)"
 ```
 
 Windows PowerShell:
 
 ```powershell
-py -3 scripts/ensure_claude_symlink.py --root (git rev-parse --show-toplevel)
+py -3 "$env:CLAUDE_SKILL_DIR/scripts/ensure_claude_symlink.py" --root (git rev-parse --show-toplevel)
 ```
 
 如果检查后确认需要替换已有 Claude 文件：
 
 ```bash
-python3 scripts/ensure_claude_symlink.py \
+python3 "${CLAUDE_SKILL_DIR}/scripts/ensure_claude_symlink.py" \
   --root "$(git rev-parse --show-toplevel)" \
   --replace-existing
 ```

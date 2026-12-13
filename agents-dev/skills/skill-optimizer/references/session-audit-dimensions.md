@@ -103,7 +103,7 @@ Output report with P0 / P1 / P2
 
 | Check | Pass Criteria |
 |-------|----------------|
-| Frontmatter format | 仅 `name` + `description`，总长小于 1024 字符 |
+| Frontmatter format | 字段名合法（符合官方 frontmatter 表），`description` 与 `when_to_use` 合计 ≤ 1,536 字符 |
 | Name format | 字母、数字、连字符 |
 | Description trigger | 以 "Use when..." 或有明确触发条件（中文 skill 可为「用于…当…」类等价表述） |
 | Description workflow leak | description **不**概括正文工作流步骤（CSO 违规） |
