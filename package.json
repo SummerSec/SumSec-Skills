@@ -1,6 +1,6 @@
 {
   "name": "sumsec-skills",
-  "version": "1.0.49",
+  "version": "1.0.50",
   "description": "SummerSec personal Agent Skills monorepo, Pi package, and DeepSeek Harness profile bundle; version mirrors multi-platform plugin manifests.",
   "license": "Apache-2.0",
   "main": "opencode/plugins/sumsec-skills.mjs",
@@ -23,8 +23,6 @@
       "./dev-tools/skills",
       "./agents-dev/skills",
       "./claude-md-management/skills",
-      "./hookify/skills",
-      "./cloudflare-email/skills",
       "./semantic-linter/skills"
     ],
     "image": "https://raw.githubusercontent.com/SummerSec/SumSec-Skills/master/assets/sumsec-skills-illustrations/02-project-introduction.png"

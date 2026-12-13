@@ -1,7 +1,7 @@
 {
   "name": "sumsec-skills",
-  "version": "1.0.49",
-  "description": "SumSec-Skills plugin marketplace. Plugins: writing-zh, dev-tools, agents-dev, claude-md-management, hookify, cloudflare-email, semantic-linter.",
+  "version": "1.0.50",
+  "description": "SumSec-Skills plugin marketplace. Plugins: writing-zh, dev-tools, agents-dev, claude-md-management, semantic-linter.",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"

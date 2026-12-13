@@ -1,7 +1,7 @@
 {
   "name": "dev-tools",
-  "version": "1.0.49",
-  "description": "Developer utilities plugin with git workflows, Context7 docs, Ponytail minimal-solution skills, and frontend implementation.",
+  "version": "1.0.50",
+  "description": "Developer utilities plugin with git workflows, Context7 docs, and frontend implementation.",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"

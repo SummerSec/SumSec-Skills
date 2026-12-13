@@ -1,7 +1,7 @@
 {
   "id": "sumsec-skills",
-  "version": "1.0.49",
+  "version": "1.0.50",
   "main": "openclaw/index.js",
-  "description": "SummerSec personal Agent Skills collection: writing-zh, dev-tools, agents-dev, cloudflare-email, semantic-linter.",
+  "description": "SummerSec personal Agent Skills collection: writing-zh, dev-tools, agents-dev, semantic-linter.",
   "skills": "./openclaw/skills/"
 }

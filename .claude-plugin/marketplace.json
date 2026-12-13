@@ -1,6 +1,6 @@
 {
   "name": "sumsec-skills",
-  "description": "SummerSec personal Agent Skills marketplace. Plugins: writing-zh, dev-tools, agents-dev, claude-md-management, hookify, cloudflare-email, and semantic-linter. Install what you need.",
+  "description": "SummerSec personal Agent Skills marketplace. Plugins: writing-zh, dev-tools, agents-dev, claude-md-management, and semantic-linter. Install what you need.",
   "owner": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"
@@ -9,7 +9,7 @@
     {
       "name": "writing-zh",
       "description": "Chinese writing tools: humanizer-zh (de-AIify text), eli5-zh (audience-tailored explanations), ste-zh (ASD-STE100 result reporting), and sumsec-illustrations (SumSec article illustrations).",
-      "version": "1.0.49",
+      "version": "1.0.50",
       "source": "./writing-zh",
       "author": {
         "name": "SummerSec",
@@ -18,8 +18,8 @@
     },
     {
       "name": "dev-tools",
-      "description": "Developer tools: git-commit-pr, context7-cli/mcp/find-docs, Ponytail minimal-solution skills, and frontend-design.",
-      "version": "1.0.49",
+      "description": "Developer tools: git-commit-pr, context7-cli/find-docs, and frontend-design.",
+      "version": "1.0.50",
       "source": "./dev-tools",
       "author": {
         "name": "SummerSec",
@@ -29,7 +29,7 @@
     {
       "name": "agents-dev",
       "description": "Agent 开发生态：skill-creator、claude-agents-symlink、skill-optimizer、multi-platform-plugin-guide、workflow-skill-creator。",
-      "version": "1.0.49",
+      "version": "1.0.50",
       "source": "./agents-dev",
       "author": {
         "name": "SummerSec",
@@ -39,31 +39,11 @@
     {
       "name": "claude-md-management",
       "description": "Maintain and improve CLAUDE.md files: audit quality (claude-md-improver) and capture session learnings (/revise-claude-md).",
-      "version": "1.0.49",
+      "version": "1.0.50",
       "source": "./claude-md-management",
       "author": {
         "name": "Anthropic",
         "email": "support@anthropic.com"
-      }
-    },
-    {
-      "name": "hookify",
-      "description": "Create hooks to prevent unwanted behaviors by analyzing conversation patterns. Supports regex matching, multiple event types, and interactive rule management.",
-      "version": "1.0.49",
-      "source": "./hookify",
-      "author": {
-        "name": "Anthropic",
-        "email": "support@anthropic.com"
-      }
-    },
-    {
-      "name": "cloudflare-email",
-      "description": "Cloudflare temp mail agent skill for reading inbox messages, fetching parsed mail, and sending email with an Address JWT.",
-      "version": "1.0.49",
-      "source": "./cloudflare-email",
-      "author": {
-        "name": "SummerSec",
-        "url": "https://github.com/SummerSec"
       }
     },
     {

@@ -4,8 +4,6 @@ export const PLUGIN_SKILL_ROOTS = [
   "dev-tools/skills",
   "agents-dev/skills",
   "claude-md-management/skills",
-  "hookify/skills",
-  "cloudflare-email/skills",
   "semantic-linter/skills",
 ];
 

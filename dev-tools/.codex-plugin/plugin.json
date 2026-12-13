@@ -1,7 +1,7 @@
 {
   "name": "dev-tools",
-  "version": "1.0.49",
-  "description": "Developer utilities for git commit and PR workflows, current library docs, Ponytail minimal-solution workflows, and frontend interface implementation.",
+  "version": "1.0.50",
+  "description": "Developer utilities for git commit and PR workflows, current library docs, and frontend interface implementation.",
   "author": {
     "name": "SummerSec",
     "url": "https://github.com/SummerSec"
@@ -17,16 +17,14 @@
     "git",
     "docs",
     "context7",
-    "ponytail",
-    "mcp",
     "ui-design",
     "frontend-design"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "dev-tools",
-    "shortDescription": "Git, docs lookup, Ponytail minimalism, and frontend design utilities.",
-    "longDescription": "Developer tools for safe commit and PR workflows, fetching current library documentation through Context7, using Ponytail's minimal-solution coding style, and creating polished frontend interfaces.",
+    "shortDescription": "Git, docs lookup, and frontend design utilities.",
+    "longDescription": "Developer tools for safe commit and PR workflows, fetching current library documentation through Context7, and creating polished frontend interfaces.",
     "developerName": "SummerSec",
     "category": "Developer Tools",
     "capabilities": [
@@ -36,7 +34,6 @@
     "defaultPrompt": [
       "Prepare a safe commit and PR.",
       "Find current docs for this library.",
-      "Use Ponytail mode for the smallest correct implementation.",
       "Build a polished frontend interface from this brief."
     ]
   }

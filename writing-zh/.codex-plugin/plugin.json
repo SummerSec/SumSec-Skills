@@ -1,6 +1,6 @@
 {
   "name": "writing-zh",
-  "version": "1.0.49",
+  "version": "1.0.50",
   "description": "Chinese writing tools for de-AIifying text, audience-tailored explanations, ASD-STE100 result reporting, and SumSec article illustrations.",
   "author": {
     "name": "SummerSec",
