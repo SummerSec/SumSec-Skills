@@ -23,7 +23,7 @@ function findSkills(dir) {
 
 module.exports = {
   name: "sumsec-skills",
-  version: "1.0.50",
+  version: "1.0.51",
   description: "SummerSec personal Agent Skills collection",
   getSkills() {
     return findSkills(SKILLS_ROOT);

@@ -9,7 +9,7 @@
     {
       "name": "writing-zh",
       "description": "Chinese writing tools: humanizer-zh (de-AIify text), eli5-zh (audience-tailored explanations), ste-zh (ASD-STE100 result reporting), and sumsec-illustrations (SumSec article illustrations).",
-      "version": "1.0.50",
+      "version": "1.0.51",
       "source": "./writing-zh",
       "author": {
         "name": "SummerSec",
@@ -19,7 +19,7 @@
     {
       "name": "dev-tools",
       "description": "Developer tools: git-commit-pr, context7-cli/find-docs, and frontend-design.",
-      "version": "1.0.50",
+      "version": "1.0.51",
       "source": "./dev-tools",
       "author": {
         "name": "SummerSec",
@@ -29,7 +29,7 @@
     {
       "name": "agents-dev",
       "description": "Agent 开发生态：skill-creator、claude-agents-symlink、skill-optimizer、multi-platform-plugin-guide、workflow-skill-creator。",
-      "version": "1.0.50",
+      "version": "1.0.51",
       "source": "./agents-dev",
       "author": {
         "name": "SummerSec",
@@ -39,7 +39,7 @@
     {
       "name": "claude-md-management",
       "description": "Maintain and improve CLAUDE.md files: audit quality (claude-md-improver) and capture session learnings (/revise-claude-md).",
-      "version": "1.0.50",
+      "version": "1.0.51",
       "source": "./claude-md-management",
       "author": {
         "name": "Anthropic",

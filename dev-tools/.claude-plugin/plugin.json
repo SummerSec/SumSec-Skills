@@ -1,6 +1,6 @@
 {
   "name": "dev-tools",
-  "version": "1.0.50",
+  "version": "1.0.51",
   "description": "Developer utilities plugin with git workflows, Context7 docs, and frontend implementation.",
   "author": {
     "name": "SummerSec",
