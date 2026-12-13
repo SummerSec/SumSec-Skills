@@ -8,10 +8,6 @@
     "target": "dev-tools/skills/context7-cli"
   },
   {
-    "source": "context7/skills/context7-mcp",
-    "target": "dev-tools/skills/context7-mcp"
-  },
-  {
     "source": "context7/skills/find-docs",
     "target": "dev-tools/skills/find-docs"
   },
