@@ -4,12 +4,7 @@ Developer tooling plugin. Includes:
 
 - **git-commit-pr** - safe commit, push, and PR/MR workflows
 - **context7-cli** - Context7 CLI docs lookup
-- **context7-mcp** - Context7 MCP integration guidance
 - **find-docs** - current library and API documentation lookup
-- **ponytail** - minimal-solution coding mode: YAGNI, reuse, stdlib, native first
-- **ponytail-review** - review diffs only for over-engineering
-- **ponytail-audit** - repo-wide over-engineering audit
-- **ponytail-help** - quick reference for Ponytail modes and companion skills
 - **frontend-design** - high-quality frontend implementation
 
 ## Install

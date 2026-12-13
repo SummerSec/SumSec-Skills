@@ -27,8 +27,6 @@ SumSec-Skills/
 │       └── workflow-skill-creator/       流程编排 Skill 设计
 ├── skills/                  # 通用 skill 聚合入口（symlink 到各插件 skills）
 ├── claude-md-management/    # 镜像：CLAUDE.md 维护
-├── hookify/                 # 原创：Hook 创建工具
-├── cloudflare-email/        # Cloudflare 临时邮箱插件
 ├── semantic-linter/         # Semantic-Linter 跨平台插件封装
 ├── openclaw.plugin.json       # OpenClaw 插件清单
 ├── openclaw/                  # OpenClaw 插件入口 & skills
@@ -60,8 +58,6 @@ SumSec-Skills/
 /plugin install dev-tools@sumsec-skills
 /plugin install agents-dev@sumsec-skills
 /plugin install claude-md-management@sumsec-skills
-/plugin install hookify@sumsec-skills
-/plugin install cloudflare-email@sumsec-skills
 /plugin install semantic-linter@sumsec-skills
 ```
 
@@ -71,7 +67,7 @@ SumSec-Skills/
 codex plugin marketplace add SummerSec/SumSec-Skills --ref master
 ```
 
-然后在 Codex 的 `/plugins` 里选择 `SumSec Skills`，按需安装 `writing-zh`、`dev-tools`、`agents-dev`、`claude-md-management`、`hookify`、`cloudflare-email`、`semantic-linter` 等插件。仓库内的 `.agents/plugins/marketplace.json` 是 repo-scoped marketplace，每个插件条目使用 `source: "local"` + 对应子目录 `path`（如 `./writing-zh`）指向当前 checkout；Git 获取由 `codex plugin marketplace add` 管理，不在插件条目里写 `url/ref`。
+然后在 Codex 的 `/plugins` 里选择 `SumSec Skills`，按需安装 `writing-zh`、`dev-tools`、`agents-dev`、`claude-md-management`、`semantic-linter` 等插件。仓库内的 `.agents/plugins/marketplace.json` 是 repo-scoped marketplace，每个插件条目使用 `source: "local"` + 对应子目录 `path`（如 `./writing-zh`）指向当前 checkout；Git 获取由 `codex plugin marketplace add` 管理，不在插件条目里写 `url/ref`。
 
 Codex 也会直接扫描仓库级 `.agents/skills/`，适合放仅服务本仓的工具型 skill；需要分发给其他项目或团队时，应打包进 `.codex-plugin/plugin.json` 所描述的插件。
 
@@ -134,7 +130,6 @@ ln -sf "$(pwd)/dev-tools/skills/git-commit-pr" ~/.claude/skills/git-commit-pr
 |------|------|
 | [git-commit-pr](dev-tools/skills/git-commit-pr/) | 安全完成 commit、push、PR/MR |
 | [context7-cli](dev-tools/skills/context7-cli/) | context7 CLI：查询库文档 |
-| [context7-mcp](dev-tools/skills/context7-mcp/) | context7 MCP 服务器集成 |
 | [find-docs](dev-tools/skills/find-docs/) | 查找库文档（context7） |
 | [frontend-design](dev-tools/skills/frontend-design/) | 打造高质量前端界面、页面和应用 |
 
@@ -153,8 +148,6 @@ ln -sf "$(pwd)/dev-tools/skills/git-commit-pr" ~/.claude/skills/git-commit-pr
 | 插件 | 说明 |
 |------|------|
 | [claude-md-management](claude-md-management/) | 维护和改进 CLAUDE.md：质量审计 + 会话学习捕获 |
-| [hookify](hookify/) | 通过对话模式分析创建 hooks，支持正则匹配与多事件类型 |
-| [cloudflare-email](cloudflare-email/) | 通过 Address JWT 读取、获取和发送 Cloudflare 临时邮箱邮件 |
 | [semantic-linter](semantic-linter/) | 检测 Skill/Prompt/Agent 指令中的宽边界用词；含 hooks、CLI 扫描、词典与项目规则安装 |
 
 ### semantic-linter（语义边界检测）
@@ -172,8 +165,8 @@ ln -sf "$(pwd)/dev-tools/skills/git-commit-pr" ~/.claude/skills/git-commit-pr
 
 | Submodule | 来源 | 提供的 skill |
 |-----------|------|-------------|
-| claude-plugins-official | anthropics | skill-creator, hookify, claude-md-management |
-| context7 | upstash | context7-cli, context7-mcp, find-docs |
+| claude-plugins-official | anthropics | skill-creator, claude-md-management |
+| context7 | upstash | context7-cli, find-docs |
 | semantic-linter-upstream | SummerSec | semantic-linter 插件（skills/hooks/commands/lib/bin） |
 
 ```bash
@@ -186,12 +179,3 @@ python .claude/skills/sync-skills/scripts/sync-skills.py
 ## 许可
 
 Apache-2.0
-
-## Ponytail in dev-tools
-
-The `dev-tools` plugin bundles Ponytail-focused skills:
-
-- `dev-tools/skills/ponytail/`
-- `dev-tools/skills/ponytail-review/`
-- `dev-tools/skills/ponytail-audit/`
-- `dev-tools/skills/ponytail-help/`

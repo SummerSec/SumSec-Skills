@@ -62,4 +62,4 @@ dsh --profile headless --dump-default-config
 dsh --profile headless "列出当前可用的 SumSec Skills"
 ```
 
-默认的项目 `.dsh/skills`、项目 `.agents/skills`、`$DSH_HOME/skills` 和 `~/.agents/skills` 仍会参与发现；SumSec-Skills 的七个插件目录作为 custom roots 加入。
+默认的项目 `.dsh/skills`、项目 `.agents/skills`、`$DSH_HOME/skills` 和 `~/.agents/skills` 仍会参与发现；SumSec-Skills 的五个插件目录作为 custom roots 加入。

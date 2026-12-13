@@ -231,12 +231,10 @@ git diff --check
 10. `dev-tools/.claude-plugin/plugin.json`、`dev-tools/.codex-plugin/plugin.json`
 11. `agents-dev/.claude-plugin/plugin.json`、`agents-dev/.codex-plugin/plugin.json`
 12. `claude-md-management/.claude-plugin/plugin.json`、`claude-md-management/.codex-plugin/plugin.json`
-13. `hookify/.claude-plugin/plugin.json`、`hookify/.codex-plugin/plugin.json`
-14. `cloudflare-email/.claude-plugin/plugin.json`、`cloudflare-email/.codex-plugin/plugin.json`、`cloudflare-email/.cursor-plugin/plugin.json`
-15. `semantic-linter/.claude-plugin/plugin.json`、`semantic-linter/.codex-plugin/plugin.json`、`semantic-linter/.cursor-plugin/plugin.json`
-16. `openclaw.plugin.json` — OpenClaw manifest
-17. `opencode/plugins/sumsec-skills.mjs` — OpenCode plugin entry (inline `version`)
-18. `hermes/skills/sumsec-skills/SKILL.md` — Hermes skill (inline `version`)
+13. `semantic-linter/.claude-plugin/plugin.json`、`semantic-linter/.codex-plugin/plugin.json`、`semantic-linter/.cursor-plugin/plugin.json`
+14. `openclaw.plugin.json` — OpenClaw manifest
+15. `opencode/plugins/sumsec-skills.mjs` — OpenCode plugin entry (inline `version`)
+16. `hermes/skills/sumsec-skills/SKILL.md` — Hermes skill (inline `version`)
 
 DSH 本身不在 patch 中复制版本字段，但每次插件目录增删或安装说明变化时，还必须同步核对根 `package.json` 的 `dsh.bundle.patch` / keywords、`dsh/cordis.patch.yml`、`dsh/README.md` 与 `scripts/validate-dsh.mjs`。Pi 同样不单独存 version 字段，但必须同步核对根 `package.json` 的 `pi` / `pi-package`、`.pi/settings.json`、`pi/README.md`、`scripts/plugin-skill-roots.mjs` 与 `scripts/validate-pi.mjs`。
 

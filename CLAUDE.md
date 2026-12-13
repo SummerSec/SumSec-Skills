@@ -93,8 +93,6 @@ SumSec-Skills/
 │       ├── multi-platform-plugin-guide/SKILL.md
 │       └── workflow-skill-creator/SKILL.md
 ├── claude-md-management/    # 镜像：CLAUDE.md 维护
-├── hookify/                 # Hook 创建工具
-├── cloudflare-email/        # Cloudflare 临时邮箱插件
 ├── semantic-linter/         # Semantic-Linter 跨平台插件封装
 ├── openclaw.plugin.json     # OpenClaw 插件清单
 ├── openclaw/                # OpenClaw 插件入口 & skills
@@ -126,8 +124,6 @@ SumSec-Skills/
 | dev-tools | `dev-tools/` | 开发工具：Git 操作、文档检索、前端界面实现 |
 | agents-dev | `agents-dev/` | Agent 开发生态：skill-creator、claude-agents-symlink、skill-optimizer、流程编排、版本对齐 |
 | claude-md-management | `claude-md-management/` | CLAUDE.md 维护 |
-| hookify | `hookify/` | Hook 创建工具 |
-| cloudflare-email | `cloudflare-email/` | 通过 Address JWT 读取、获取和发送 Cloudflare 临时邮箱邮件 |
 | semantic-linter | `semantic-linter/` | 指令语义边界检测：宽边界用词 lint、hooks、CLI、词典与规则安装 |
 
 ## 同步机制
