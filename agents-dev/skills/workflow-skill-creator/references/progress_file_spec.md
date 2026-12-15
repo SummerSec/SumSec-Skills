@@ -7,7 +7,7 @@
 ## 创建路径（Step 1 生成）
 
 ```bash
-progress_file_path=$(python3 "~/.claude/skills/{skill_name}/scripts/path_generator.py" "{param1}" "{param2}" --output-dir ~/reports)
+progress_file_path=$(python3 "${CLAUDE_SKILL_DIR}/scripts/path_generator.py" "{param1}" "{param2}" --output-dir ~/reports)
 echo "**Progress文件路径**: ${progress_file_path}"
 ```
 
@@ -54,3 +54,16 @@ echo "**Progress文件路径**: ${progress_file_path}"
 1. Read 进度文件全文
 2. 找到最后一个 `=== STEP: STEP [n] ...完成时间:` 标记
 3. 从 STEP n+1 继续执行
+
+## 可选变体：只追加 TSV 决策轨迹
+
+若目标流程属于长任务、多分支尝试或需要审阅者事后逐条核对证据，可改用 6 列只追加 TSV 日志：
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/append_decision_log.py" \
+  "decisions.tsv" "<phase>" "<decision>" "<why>" "<evidence>" "<result>"
+```
+
+- 跨会话续跑已有日志时，首行写入 `phase=start`，在 `decision` 中说明前序时间段，在 `evidence` 中写当前会话标识
+- 严格只追加：纠正错误决策时新增覆盖行，禁止编辑或删除旧行
+- 交付前对照当前会话 transcript 核对本会话写入的所有行，确保每条 `evidence` 指针真实可解析

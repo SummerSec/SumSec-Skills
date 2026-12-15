@@ -1,6 +1,6 @@
 {
   "name": "sumsec-skills",
-  "version": "1.0.51",
+  "version": "1.0.52",
   "description": "SummerSec personal Agent Skills monorepo, Pi package, and DeepSeek Harness profile bundle; version mirrors multi-platform plugin manifests.",
   "license": "Apache-2.0",
   "main": "opencode/plugins/sumsec-skills.mjs",
@@ -36,8 +36,11 @@
     "sync": "python .claude/skills/sync-skills/scripts/sync-skills.py",
     "sync:dry": "python .claude/skills/sync-skills/scripts/sync-skills.py --dry-run",
     "sync:clean": "python .claude/skills/sync-skills/scripts/sync-skills.py --clean",
+    "validate:manifests": "node scripts/validate-manifests.mjs",
     "validate:dsh": "node scripts/validate-dsh.mjs",
     "validate:pi": "node scripts/validate-pi.mjs",
+    "validate": "npm run validate:manifests && npm run validate:dsh && npm run validate:pi",
+    "bump-version": "node scripts/bump-version.mjs",
     "postinstall": "node scripts/postinstall.mjs"
   }
 }

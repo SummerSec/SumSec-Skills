@@ -82,7 +82,7 @@ description: "优化、审查或诊断 Agent Skills（SKILL.md）。用于 skill
 - **Pipeline 类按需读取**：若目标 skill 是 Pipeline（多步骤、跨步骤状态、需脚本/进度文件），读 `${CLAUDE_SKILL_DIR}/../workflow-skill-creator/references/architecture_patterns.md` 与 `quality_checklist.md`，作为 Step 3 Plan 与 Step 5 Verify 的叠加基准
 - **可选加项**：用 [`${CLAUDE_SKILL_DIR}/references/session-audit-dimensions.md`](references/session-audit-dimensions.md) 的 **4.4 静态质量** 表做 CSO / YAML / 长度检查（无会话也可做）
 
-Review 关注点保持与原 skill 一致：name、description、模式匹配、确认门槛、渐进披露、输出可执行性等。**额外固定关注：被审查 skill 是否正确使用 `${CLAUDE_SKILL_DIR}` 引用自身资源**——动态上下文、Bash 命令、脚本路径、`Read`/`Write` 目标、缓存落盘位置都必须用该变量；写死 `~/.claude/skills/...`、绝对路径、仓库相对路径属于反模式（详见 [`${CLAUDE_SKILL_DIR}/references/claude-code-skills-checklist.md` §7](references/claude-code-skills-checklist.md)）。
+Review 关注点保持与原 skill 一致：name、description、模式匹配、确认门槛、渐进披露、规则可编码性（能下沉为脚本/lint/CI 的约束不留重复散文）、输出可执行性等。**额外固定关注：被审查 skill 是否正确使用 `${CLAUDE_SKILL_DIR}` 引用自身资源**——动态上下文、Bash 命令、脚本路径、`Read`/`Write` 目标、缓存落盘位置都必须用该变量；写死 `~/.claude/skills/...`、绝对路径、仓库相对路径属于反模式（详见 [`${CLAUDE_SKILL_DIR}/references/claude-code-skills-checklist.md` §7](references/claude-code-skills-checklist.md)）。需要对比改版收益或裁撤冗长散文时，按 `review-checklist.md` §4.1 执行盲测防污染检查。
 
 ### Step 3: Plan
 

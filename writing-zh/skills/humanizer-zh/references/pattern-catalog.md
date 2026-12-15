@@ -9,6 +9,7 @@
 - §1–§5（A 组）见到一次就足以判定要改。
 - 标 **弱单独** 的模式，只有同一段里还有别的痕迹时才成立。谨慎的作者本来就可能故意这么写。
 - 中文本地白名单规则（翻案腔、顿号罗列、冒号滥用、序数词小标题、拟人喻体、翻译腔、段首零主语）是**可定位的触发标记**，见 [validated-rewrite-rules.md](validated-rewrite-rules.md)；与本文编号的对应关系见文末「中文规则 ↔ 模式编号」。
+- **稳定编号约定**：模式编号（§1–§26）作为稳定引用 ID。后续删除过时模式时留空号、不重排，避免外部文档或审阅记录中的编号漂移。
 
 ---
 ## 核心规则速查
@@ -266,9 +267,9 @@
 
 ## 12. 过度使用的 AI 词汇
 
-**触发标记（中文）：** 此外、至关重要、深入探讨、深入剖析、凸显、彰显、格局（抽象名词）、织锦（抽象名词）、证明、赋能、加持、打造、沉淀、闭环、抓手、底层逻辑、富有远见、值得注意、不容忽视、宝贵的、充满活力的、持久的、增强、培养、获得、相互作用、复杂性。
+**触发标记（中文）：** 此外、至关重要、深入探讨、深入剖析、凸显、彰显、格局（抽象名词）、织锦（抽象名词）、证明、赋能、加持、打造、沉淀、闭环、抓手、底层逻辑、底座/基座/飞轮/范式/护城河/北极星（比喻用法；真实架构术语保留）、富有远见、值得注意、不容忽视、宝贵的、充满活力的、持久的、增强、培养、获得、相互作用、复杂性。
 
-**触发标记（英文）：** Actually、additionally、align with、bolstered、crucial、deep dive、delve、enduring、enhance、garner、gate/gated/gating（比喻用法；技术用法保留）、highlight（动词）、interplay、intricate/intricacies、key（形容词）、landscape（抽象名词）、meticulous、pivotal、quietly、robust（比喻用法；技术用法保留）、showcase、tapestry、testament、underscore（动词）、valuable、vibrant。
+**触发标记（英文）：** Actually、additionally、align with、bolstered、crucial、deep dive、delve、enduring、enhance、garner、gate/gated/gating（比喻用法；技术用法保留）、highlight（动词）、interplay、intricate/intricacies、key（形容词）、landscape（抽象名词）、meticulous、pivotal、quietly、robust（比喻用法；技术用法保留）、showcase、tapestry、testament、underscore（动词）、valuable、vibrant；技术写作高频抽象隐喻名词（比喻用法；真实专有名词保留）：substrate、wedge、vector、nexus、primitive、harness、surface、scaffolding、paradigm、ratchet、north star、flywheel。
 
 **问题：** 模型把这些词用得远比人频繁，尤其是成群出现。§13–§18 收的是「因为怎么用」才算痕迹的短语；本表收的是**出现在哪里都算**的词。不在这两张表里的正式词本身不是痕迹。
 
@@ -282,7 +283,7 @@
 
 **触发标记：** 是……的体现/证明/提醒、标志着关键/转折时刻、发挥了关键作用、标志着/塑造着、凸显了其重要性、反映了更广泛的、持久的/永恒的遗产、为……奠定基础、不断演变的格局、不可磨灭的印记；尽管面临挑战……仍在蓬勃发展、挑战与展望、未来展望、所获荣誉；前景一片光明、令人兴奋的时代、朝着正确方向迈出的一步。
 
-**问题：** 一个普通细节被说成标志着变化、证明了遗产、或者承诺了未来。这个动作出现在三个尺度上：一个短语、一个模板化的「挑战与展望」小节、一个送别段。留下事实，删掉意义。在最后一个具体事实处结束；材料里写了真实计划就用计划。
+**问题：** 一个普通细节被说成标志着变化、证明了遗产、或者承诺了未来。这个动作出现在三个尺度上：一个短语、一个模板化的「挑战与展望」小节、一个送别段。留下事实，删掉意义。在最后一个具体事实处结束；材料里写了真实计划就用计划。实操判据：若一句概括原封不动贴到任意另一个项目文档里都照样成立，且不带具体机制或数字，直接删掉。
 
 **中文侧：** 旧的「提纲式挑战与未来展望」和「通用积极结论」已并入本条。
 

@@ -31,7 +31,7 @@ description: "用于创建多步骤流程编排类 Skill（管线 Skill、工作
 
 | 模式 | 核心思想 | 解决的问题 |
 |------|---------|-----------|
-| **1. 进度文件驱动** | 一个 Markdown 文件贯穿全流程，追加不覆盖 | 跨步骤状态丢失 |
+| **1. 进度文件驱动** | 单一进度文件贯穿全流程，追加不覆盖（Markdown 进度文件，或长任务/高审计场景下的 6 列只追加 TSV 决策轨迹） | 跨步骤状态丢失、决策不可审计 |
 | **2. 步骤框架分离** | SKILL.md <200行，每步详细框架独立文件 | SKILL.md 膨胀 |
 | **3. 三阶段执行** | 每步：前置校验 → 执行记录 → 后置校验 | 跳步、结果不验证 |
 | **4. 脚本自动化** | 确定性任务提取为独立脚本 | 输出不一致 |
@@ -97,3 +97,4 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/scaffold_workflow_skill.py" \
 
 ### 脚本
 - **`${CLAUDE_SKILL_DIR}/scripts/scaffold_workflow_skill.py`** — Step B 使用。`--name` `--steps` `--step-names` `--output` 四个参数，生成完整目录结构。`--help` 查看用法。
+- **`${CLAUDE_SKILL_DIR}/scripts/append_decision_log.py`** — 长任务/无人值守流程使用。向 6 列只追加 TSV 决策轨迹（`ts/phase/decision/why/evidence/result`）安全写入单行记录，自动转义表格公式注入。`--help` 查看用法。

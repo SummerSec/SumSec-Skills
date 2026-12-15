@@ -1,6 +1,6 @@
 {
   "name": "dev-tools",
-  "version": "1.0.51",
+  "version": "1.0.52",
   "description": "Developer utilities for git commit and PR workflows, current library docs, and frontend interface implementation.",
   "author": {
     "name": "SummerSec",
