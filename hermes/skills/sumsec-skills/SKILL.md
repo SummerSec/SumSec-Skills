@@ -1,7 +1,7 @@
 ---
 name: sumsec-skills
 description: "SummerSec personal Agent Skills collection: writing-zh, dev-tools, agents-dev, semantic-linter."
-version: "1.0.51"
+version: "1.0.52"
 category: skills-collection
 tags:
   - skills
