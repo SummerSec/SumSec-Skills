@@ -38,24 +38,22 @@ python .claude/skills/sync-skills/scripts/sync-skills.py --list
 npm run sync
 npm run sync:dry
 npm run sync:clean
+npm run validate
+npm run validate:manifests
 npm run validate:dsh
 npm run validate:pi
+npm run bump-version -- <new-version> --dry-run
 ```
 
 ## 验证命令
 
 ```bash
-# JSON manifest 可解析
-node -e "const fs=require('fs'); for (const f of ['package.json','plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','.cursor-plugin/marketplace.json','.codex-plugin/plugin.json','.pi/settings.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('json ok')"
+# 全量校验（多平台清单版本/语法、根 skills/ 软链接、SKILL.md frontmatter/相对链接、DSH 与 Pi）
+npm run validate
 
-# DeepSeek Harness bundle 元数据、patch roots 与一层 Skill 目录
-npm run validate:dsh
-
-# Pi package：pi.skills、.pi/settings.json 与一层 Skill 目录
-npm run validate:pi
-
-# 版本残留检查，按目标版本调整表达式
-rg -n "1\.0\.(45|46)" package.json plugin.json .claude-plugin .cursor-plugin .codex-plugin .agents/plugins writing-zh/.claude-plugin dev-tools/.claude-plugin agents-dev/.claude-plugin openclaw.plugin.json opencode/plugins/sumsec-skills.mjs hermes/skills/sumsec-skills/SKILL.md .pi/settings.json
+# 一键同步全仓多平台版本号（先 --dry-run 核对，semantic-linter 保持跟随上游）
+npm run bump-version -- <new-version> --dry-run
+npm run bump-version -- <new-version>
 
 # 空白、冲突标记与 symlink 检查
 git diff --check
