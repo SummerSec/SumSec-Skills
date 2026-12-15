@@ -46,20 +46,33 @@
 - 把大段示例、规则表、术语表移到 `references/`
 - 在 `SKILL.md` 里只写“什么时候读哪个 reference”
 
-## 4. Resource Strategy
+## 4. Resource Strategy & Rule Encodability
 
 - 是否存在反复手写且适合脚本化的操作
 - 是否缺少稳定执行所需的模板、脚本或参考资料
 - `assets/` 是否只放输出资源，不放说明文档
 - 是否创建了不必要的 README、CHANGELOG 等噪音文件
+- **规则可编码性三分类（借鉴 `pstack/no-prose`）**：逐条审视 `SKILL.md` 与 `references/` 中的约束，避免用大段散文替代机械检查：
+  1. **复述代码 / 类型 / 现有脚本的声明** — 直接删除，改为指向单一真相源
+  2. **可由脚本、类型、lint 或 CI 强制执行的约束**（如清单版本对齐、链接有效、格式校验）— 下沉到 `scripts/` 或仓库 linter，确认新检查能拦住真实违规后再删掉重复散文
+  3. **不可约简的判断规则与高风险操作护栏** — 保留在按需加载的 skill 正文中，不删未落地的安全/运行红线
 - **路径是否一律使用 `${CLAUDE_SKILL_DIR}`**：脚本、动态上下文、Bash、`Read`/`Write` 目标、SKILL.md 内任何"工具调用语义"的资源引用都应使用，不写死绝对路径或仓库相对路径；细则见 [`${CLAUDE_SKILL_DIR}/references/claude-code-skills-checklist.md` §7](claude-code-skills-checklist.md)
 - 正文中需要字面 `$` 的地方是否用 `\$` 转义以避免被参数替换（如 `\$HOME`）
 - 若使用动态上下文注入，是否控制输出规模、避免破坏性命令，并说明 shell / policy 前提
 
 常见优化：
 
-- 把重复命令封装到 `scripts/`
+- 把重复命令封装到 `scripts/`，并删掉已被脚本接管的冗长手工核对清单
 - 删除与 skill 执行无关的辅助文档
+
+### 4.1 盲测消融防污染清单（改动幅度大或需验证精简收益时启用）
+
+当精简大段指令或对比两版 `SKILL.md` 效果时，遵守以下防污染约束：
+
+- **禁止评测词泄露**：候选执行目录、文件名与输入提示词中不得出现 `eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`benchmark`、`candidate` 等词，提示词须像真实用户请求
+- **禁止链式自评诱导**：不要求被测代理自报「用了哪些 skill 或条款」，改为检查真实产物与实际行为
+- **核查真实文件读取**：审阅会话 transcript 确认被测代理确实打开了目标 `SKILL.md`（区别于仅出现在 system prompt 描述列表），并排查是否越界读取了对照分支或 git 历史
+- **消除裁判偏置**：先跑确定性脚本检查；需模型裁判时对输出做匿名标签，成对比较交换 A/B 顺序（顺序翻转记平局），并核查胜出者是否仅因篇幅更长（长度偏置）
 
 ## 5. Claude Code Feature Compatibility
 

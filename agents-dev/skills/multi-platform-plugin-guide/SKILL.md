@@ -45,22 +45,27 @@ description: "用于维护 SumSec-Skills 多平台插件元数据、版本号与
 5. 根 `README.md` 与 `CLAUDE.md`（布局树、安装命令、插件一览表）
 6. 上方第 14–16 项的 OpenClaw / OpenCode / Hermes 入口
 
-## 发布前验证门禁
+## 一键版本同步（优先于手工改表）
 
-每次改动 manifest、插件根或版本后，执行以下验证：
+版本升级时，不要手工逐个改上面 16 项，直接用单一真相源脚本从 `package.json` 同步其余全部清单（自动跳过 `semantic-linter` 的独立版本）：
 
 ```bash
-# 1. JSON 解析检查（覆盖根、marketplace 与全量子插件 manifest）
-node -e "const fs=require('fs'); for (const f of ['package.json','plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','.cursor-plugin/marketplace.json','.codex-plugin/plugin.json','.agents/plugins/marketplace.json','openclaw.plugin.json','.pi/settings.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('json ok')"
+# 先预览将被更新的文件与前后版本
+npm run bump-version -- <new-version> --dry-run
 
-# 2. DSH 与 Pi 根校验
-npm run validate:dsh
-npm run validate:pi
+# 确认无误后执行同步（无版本号时按当前 package.json 同步其余清单）
+npm run bump-version -- <new-version>
+```
 
-# 3. 旧版本号残留检查（按目标前序版本替换正则）
-rg --hidden -n "1\.0\.4[0-9]" package.json plugin.json .claude-plugin .cursor-plugin .codex-plugin .agents/plugins writing-zh/.claude-plugin writing-zh/.codex-plugin dev-tools/.claude-plugin dev-tools/.codex-plugin agents-dev/.claude-plugin agents-dev/.codex-plugin claude-md-management/.claude-plugin claude-md-management/.codex-plugin openclaw.plugin.json openclaw/index.js opencode/plugins/sumsec-skills.mjs hermes/skills/sumsec-skills/SKILL.md
+## 发布前验证门禁
 
-# 4. 空白、冲突标记与 AGENTS.md 软链接检查
+每次改动 manifest、插件根或版本后，执行以下验证（与 `.github/workflows/validate.yml` CI 门禁一致）：
+
+```bash
+# 1. 全量校验（多平台清单 JSON 与版本对齐、marketplace 语法、根 skills/ 软链接、SKILL.md frontmatter/链接/路径、DSH 与 Pi）
+npm run validate
+
+# 2. 空白、冲突标记与 AGENTS.md 软链接模式检查
 git diff --check
 git ls-files -s AGENTS.md CLAUDE.md
 ```
