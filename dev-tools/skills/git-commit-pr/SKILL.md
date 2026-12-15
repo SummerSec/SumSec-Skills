@@ -113,7 +113,7 @@ git log --pretty=format:"%h | %an <%ae> | %s" -n 15
 ### Step 5：创建 PR / MR（仅用户要求时）
 
 - 确认当前分支非基线分支、已推送至远端，且 `git diff <base-branch>...HEAD --stat` 非空。
-- 优先使用 `gh pr create --title "<title>" --body "<body>" --base <base-branch>`。
+- 优先使用 `gh pr create --title "<title>" --body "<body>" --base <base-branch>`；仓库无自定义 PR 模板时，使用不超过 40 行的一分钟审阅简报模板（`Why` / `What changed` / `Scope` / `Tradeoffs` / `Blast Radius` / `Verification`，空节省略）。
 - PR 模板、各平台手动创建链接格式与失败降级方案见 [PR 模板与排错速查](references/pr-and-troubleshooting.md)（工具路径：`${CLAUDE_SKILL_DIR}/references/pr-and-troubleshooting.md`）。
 
 ## 交付输出

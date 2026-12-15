@@ -2,21 +2,28 @@
 
 本文件由 `git-commit-pr` 按需加载（工具调用路径：`${CLAUDE_SKILL_DIR}/references/pr-and-troubleshooting.md`）。仅在需要创建 PR/MR、生成手动建 PR 链接或排查 Git/推送异常时读取。
 
-## 1. PR / MR 默认描述模板
+## 1. PR / MR 默认描述模板（一分钟审阅简报）
 
-优先读取目标仓库的 `.github/pull_request_template.md`。若不存在，使用以下模板：
+优先读取目标仓库的 `.github/pull_request_template.md`。若不存在，按一分钟审阅简报编写正文：控制在 40 行以内，按顺序保留有内容的章节、直接删除空节；长日志、完整提交列表或指标表改用链接或附件，不粘贴进正文。
 
 ```markdown
-## Summary
-- ...
-- ...
+## Why
+- 背景目标与要解决的具体问题
 
-## Test Plan
-- [ ] ...
-- [ ] ...
+## What changed
+- 按模块列出关键改动（写具体文件或符号）
 
-## Risks
-- ...
+## Scope
+- 本次覆盖范围与明确不做的内容
+
+## Tradeoffs
+- 审阅者可能会追问的被否决方案及取舍原因（无则删节）
+
+## Blast Radius
+- 可能受影响的下游模块、兼容面或回滚方式（无则删节）
+
+## Verification
+- 已运行的真实命令与通过结果；未执行的检查明确标「未验证」及原因
 ```
 
 ## 2. 备选：手动创建 PR / MR 链接格式
